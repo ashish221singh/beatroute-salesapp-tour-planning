@@ -1,0 +1,5 @@
+Line 1600 should be replaced with:
+                      // Use a deterministic calculation based on user ID to avoid changing on scroll
+                      const userIdHash = typeof user.id === 'string' ? user.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) : user.id;
+                      const adjustmentFactor = actMultiplier > 1 ? Math.floor((userIdHash % (total - present + 1))) : 0;
+                      const adjustedPresent = actMultiplier > 1 ? Math.min(total, present + adjustmentFactor) : present;

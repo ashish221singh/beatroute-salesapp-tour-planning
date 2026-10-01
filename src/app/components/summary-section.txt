@@ -1,0 +1,53 @@
+                      {/* Summary Section */}
+                      <div>
+                          <h2 className="text-[#4f4f4f] text-[18px] font-semibold mb-4">
+                              Summary
+                          </h2>
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                              {/* Total Calls */}
+                              <div className="bg-white rounded-xl p-5 shadow-sm border border-[#e4e7eb]">
+                                  <div className="flex items-center justify-between mb-2">
+                                      <span className="text-[#828282] text-[14px] font-medium">Total Calls</span>
+                                  </div>
+                                  <div className="text-[#333] text-[28px] font-bold">
+                                      {filteredTeamData.reduce((sum, user) => sum + (user.activities?.totalCalls || 0), 0)}
+                                  </div>
+                              </div>
+
+                              {/* Productive Calls */}
+                              <div className="bg-white rounded-xl p-5 shadow-sm border border-[#e4e7eb]">
+                                  <div className="flex items-center justify-between mb-2">
+                                      <span className="text-[#828282] text-[14px] font-medium">Productive Calls</span>
+                                  </div>
+                                  <div className="text-[#0095da] text-[28px] font-bold">
+                                      {filteredTeamData.reduce((sum, user) => sum + (user.activities?.productiveCalls || 0), 0)}
+                                  </div>
+                              </div>
+
+                              {/* Inactive Team Members */}
+                              <div className="bg-white rounded-xl p-5 shadow-sm border border-[#e4e7eb]">
+                                  <div className="flex items-center justify-between mb-2">
+                                      <span className="text-[#828282] text-[14px] font-medium">Inactive Team Members</span>
+                                  </div>
+                                  <div className="flex items-baseline gap-2">
+                                      <span className="text-[#f44336] text-[28px] font-bold">
+                                          {filteredTeamData.filter(user => {
+                                              const activeTime = user.activities?.activeTime || "N/A";
+                                              return activeTime === "Not Active Today" || activeTime === "N/A" || activeTime.includes('ago');
+                                          }).length}
+                                      </span>
+                                      <span className="text-[#828282] text-[16px] font-medium">
+                                          / {filteredTeamData.length}
+                                      </span>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+
+                      {/* User wise activities Section */}
+                      <div>
+                          <h2 className="text-[#4f4f4f] text-[18px] font-semibold mb-4">
+                              User wise activities
+                          </h2>
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                      <div className="mb-0 col-span-full hidden">
